@@ -78,7 +78,7 @@ jobs:
         id: build
         run: |
           cd "/opt/armbian-build-${{ runner.name }}"
-          ./compile.sh BOARD=${{ matrix.board }} BRANCH=${{ matrix.branch }} kernel KERNEL_GIT=shallow ENABLE_EXTENSIONS=minimal-build-test ARTIFACT_IGNORE_CACHE=yes USE_CCACHE=yes
+          ./compile.sh BOARD=${{ matrix.board }} BRANCH=${{ matrix.branch }} kernel KERNEL_GIT=shallow ENABLE_EXTENSIONS=minimal-build-test,ccache ARTIFACT_IGNORE_CACHE=yes
 
       - name: Check required modules were built
         run: |
