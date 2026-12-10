@@ -1246,6 +1246,9 @@ void proc_fs_exit(void)
 
 int get_loopcheck_status(void)
 {
+	/* mdbg_proc is NULL if marlin_probe() failed or did not run. */
+	if (!mdbg_proc)
+		return -ENODEV;
 	return mdbg_proc->fail_count;
 }
 

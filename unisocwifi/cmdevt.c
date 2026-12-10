@@ -433,7 +433,10 @@ struct sprdwl_msg_buf *__sprdwl_cmd_getbuf(struct sprdwl_priv *priv,
 		return NULL;
 	}
 
-	data = kzalloc((plen + priv->hw_offset), flags);
+	/* The SDIO transport increases the transfer length to a multiple
+	 * of 4 bytes. Allocate the buffer for this full length.
+	 */
+	data = kzalloc(ALIGN(plen + priv->hw_offset, 4), flags);
 	if (data) {
 		hdr = (struct sprdwl_cmd_hdr *)(data + priv->hw_offset);
 		hdr->common.type = SPRDWL_TYPE_CMD;
